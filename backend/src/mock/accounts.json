@@ -1,0 +1,16 @@
+{
+  "real": {
+    "id": "acc-demo-1",
+    "holderName": "Demo User",
+    "bankName": "KHOJ Demo Bank",
+    "maskedNumber": "XXXX 4321",
+    "balance": 24500
+  },
+  "practice": {
+    "id": "acc-practice-1",
+    "holderName": "Demo User",
+    "bankName": "KHOJ Practice Bank",
+    "maskedNumber": "XXXX 0000",
+    "balance": 5000
+  }
+}

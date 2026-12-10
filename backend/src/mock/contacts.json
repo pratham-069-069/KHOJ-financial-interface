@@ -1,0 +1,7 @@
+[
+  {"id":"ramesh","name":{"en-IN":"Ramesh","hi-IN":"रमेश","gu-IN":"રમેશ"},"relation":"son","isFamily":true,"color":"#2563eb"},
+  {"id":"priya","name":{"en-IN":"Priya","hi-IN":"प्रिया","gu-IN":"પ્રિયા"},"relation":"daughter","isFamily":true,"color":"#db2777"},
+  {"id":"kiran","name":{"en-IN":"Kiran","hi-IN":"किरण","gu-IN":"કિરણ"},"relation":"grandson","isFamily":true,"color":"#059669"},
+  {"id":"sunil","name":{"en-IN":"Sunil General Store","hi-IN":"सुनील जनरल स्टोर","gu-IN":"સુનીલ જનરલ સ્ટોર"},"relation":"shop","isFamily":false,"color":"#d97706"},
+  {"id":"mehta","name":{"en-IN":"Dr. Mehta","hi-IN":"डॉ. मेहता","gu-IN":"ડૉ. મહેતા"},"relation":"doctor","isFamily":false,"color":"#7c3aed"}
+]

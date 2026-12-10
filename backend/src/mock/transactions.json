@@ -1,0 +1,58 @@
+[
+  {
+    "id": "t1",
+    "date": "2026-12-08",
+    "kind": "sent",
+    "counterpartyId": "ramesh",
+    "amount": 500,
+    "status": "success"
+  },
+  {
+    "id": "t2",
+    "date": "2026-12-06",
+    "kind": "bill",
+    "billType": "electricity",
+    "amount": 1180,
+    "status": "success"
+  },
+  {
+    "id": "t3",
+    "date": "2026-12-05",
+    "kind": "received",
+    "counterpartyId": "priya",
+    "amount": 2000,
+    "status": "success"
+  },
+  {
+    "id": "t4",
+    "date": "2026-12-03",
+    "kind": "sent",
+    "counterpartyId": "sunil",
+    "amount": 240,
+    "status": "failed"
+  },
+  {
+    "id": "t5",
+    "date": "2026-12-01",
+    "kind": "received",
+    "counterpartyId": "pension",
+    "amount": 15000,
+    "status": "success"
+  },
+  {
+    "id": "t6",
+    "date": "2026-11-28",
+    "kind": "sent",
+    "counterpartyId": "sunil",
+    "amount": 180,
+    "status": "success"
+  },
+  {
+    "id": "t7",
+    "date": "2026-11-25",
+    "kind": "sent",
+    "counterpartyId": "priya",
+    "amount": 1000,
+    "status": "success"
+  }
+]

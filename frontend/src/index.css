@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", system-ui, sans-serif;
+  --color-paper: #fbf8f1;
+  --color-ink: #1c1917;
+  --color-ink-soft: #44403c;
+  --color-line: #d6d3d1;
+  --color-brand: #0f3d2e;
+  --color-send: #166534;
+  --color-bill: #9a3412;
+  --color-balance: #1e40af;
+  --color-family: #9f1239;
+  --color-practice: #fde047;
+  --color-help: #b91c1c;
+}
+
+:root {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+html {
+  font-size: 20px; /* replaced at runtime by the current mode */
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.4;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Thick, obvious focus ring for keyboard and switch users. */
+:focus-visible {
+  outline: 4px solid #f59e0b;
+  outline-offset: 3px;
+}
+
+/* Used later by the voice guide to point at a button. */
+[data-guide-highlight="true"] {
+  outline: 5px solid #f59e0b;
+  outline-offset: 4px;
+  animation: guide-pulse 1.2s ease-in-out infinite;
+}
+@keyframes guide-pulse {
+  50% { outline-color: #fcd34d; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-guide-highlight="true"] { animation: none; }
+}

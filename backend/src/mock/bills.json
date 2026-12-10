@@ -1,0 +1,6 @@
+[
+  { "id": "electricity", "type": "electricity", "amount": 1240, "dueDate": "2026-12-20", "consumerRef": "DEMO-EL-001" },
+  { "id": "gas", "type": "gas", "amount": 680, "dueDate": "2026-12-22", "consumerRef": "DEMO-GAS-001" },
+  { "id": "mobile", "type": "mobile", "amount": 299, "dueDate": "2026-12-18", "consumerRef": "DEMO-MOB-001" },
+  { "id": "water", "type": "water", "amount": 350, "dueDate": "2026-12-28", "consumerRef": "DEMO-WAT-001" }
+]
