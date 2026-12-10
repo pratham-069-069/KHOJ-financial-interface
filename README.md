@@ -10,8 +10,12 @@ cd frontend; npm install; npm run dev    # http://localhost:5173 (proxies /api t
 ```
 
 To open it on a phone on the same Wi-Fi, use the "Network" address Vite prints. **The microphone only works on
-`https://` or `localhost`**, so voice input will be blocked on a plain `http://192.168…` address. For phone tests
-with voice, host it over HTTPS (e.g. the demo host chosen for the poster) or use an HTTPS tunnel.
+`https://` or `localhost`**, so for phone tests run `cd frontend; npm run dev:phone` instead: it serves HTTPS with a
+self-signed certificate (accept the warning once on the phone).
+
+**Testing with seniors (17 Dec):** see [`testing/`](testing/README.md) for phone setup, the script in gu/hi/en,
+the observation sheet and the results CSV. The hidden page `/tester` shows whether the server and voice are ready
+and has **Reset for next person** (`POST /api/bank/demo/reset` + clears the phone's settings).
 
 Backend secrets go in `backend/.env` (copy `backend/.env.example`). Never commit `.env`.
 Backend tests (safety filter + intents in en/hi/gu): `cd backend; npm test`.

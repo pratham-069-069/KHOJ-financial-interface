@@ -78,6 +78,8 @@ export const bankApi = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(req),
     }),
+  /** Testing day only: reset main and practice accounts for the next participant. */
+  resetDemo: () => call<{ ok: true }>("/demo/reset", { method: "POST" }),
   /** Mock message to the trusted family helper. Nothing is really sent; never includes the PIN. */
   notifyHelper: (helperId: string, reason: "large_payment" | "help_request") =>
     call<{ ok: true; mock: true }>("/helper/notify", {

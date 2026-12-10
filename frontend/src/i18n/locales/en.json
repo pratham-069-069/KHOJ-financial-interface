@@ -243,5 +243,18 @@
     "helperTitle": "Your trusted family helper",
     "askHelper": "Ask {{name}} to call me",
     "helperSent": "We sent {{name}} a message asking them to call you."
+  },
+  "tester": {
+    "title": "For testers",
+    "intro": "Use this between participants. It is not linked from the app.",
+    "server": "App server",
+    "speech": "Voice input (Sarvam)",
+    "brain": "Voice guide brain",
+    "brainRules": "Keyword rules",
+    "brainLlm": "Language model",
+    "ready": "Ready",
+    "notReady": "Not ready",
+    "reset": "Reset for next person",
+    "resetNote": "Clears this phone's settings and puts both accounts (main and practice) back to the start. The setup questions will show again."
   }
 }

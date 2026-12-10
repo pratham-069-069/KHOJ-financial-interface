@@ -61,6 +61,7 @@ export const MAX_SEND_AMOUNT = 100000;
 
 const accounts = load<Record<AccountMode, Account>>("accounts.json");
 const PRACTICE_START_BALANCE = accounts.practice.balance;
+const REAL_START_BALANCE = accounts.real.balance;
 const contacts = load<Contact[]>("contacts.json");
 const bills = load<Bill[]>("bills.json");
 const transactions: Record<AccountMode, Transaction[]> = {
@@ -85,6 +86,14 @@ function resetPractice() {
   accounts.practice.balance = PRACTICE_START_BALANCE;
   transactions.practice = [];
   paidBills.practice.clear();
+}
+
+/** Testing day: put everything back as it was, so the next participant starts fresh. */
+function resetAll() {
+  resetPractice();
+  accounts.real.balance = REAL_START_BALANCE;
+  transactions.real = load<Transaction[]>("transactions.json");
+  paidBills.real.clear();
 }
 
 let seq = 0;
@@ -128,6 +137,7 @@ export const store = {
   account: (mode: AccountMode) => accounts[mode],
   contacts: (mode: AccountMode) => contacts.map((c) => ({ ...c, firstTime: !hasPaidBefore(mode, c.id) })),
   resetPractice,
+  resetAll,
   bills: (mode: AccountMode) => bills.map((b) => ({ ...b, paid: paidBills[mode].has(b.id) })),
   transactions: (mode: AccountMode) => transactions[mode],
   pay,

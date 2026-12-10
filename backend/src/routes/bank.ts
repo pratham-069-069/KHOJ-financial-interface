@@ -36,6 +36,13 @@ bankRouter.post("/practice/reset", (_req, res) => {
   res.json({ ok: true, balance: store.account("practice").balance });
 });
 
+/** Testers only (hidden /tester page): reset main and practice accounts for the next participant. */
+bankRouter.post("/demo/reset", (_req, res) => {
+  store.resetAll();
+  console.log("[demo] reset for next participant");
+  res.json({ ok: true });
+});
+
 bankRouter.get("/bills", (req, res) => {
   res.json(store.bills(modeOf(req)));
 });
