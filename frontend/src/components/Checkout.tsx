@@ -16,6 +16,8 @@ interface Props {
   confirmLine: string;
   /** Cautions shown and read aloud on the confirm step. */
   warnings?: string[];
+  /** Calm information shown under the buttons (family helper will be told). */
+  note?: string;
   yesLabel: string;
   noLabel: string;
   /** Leave checkout and go back to the previous step of the flow. */
@@ -81,6 +83,7 @@ export function Checkout(p: Props) {
           visual={p.visual}
           line={p.confirmLine}
           warnings={p.warnings}
+          note={p.note}
           yesLabel={p.yesLabel}
           noLabel={p.noLabel}
           onYes={() => setStep("pin")}

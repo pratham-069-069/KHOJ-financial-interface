@@ -7,6 +7,8 @@ import type { GuideAction } from "./voiceApi";
 /** Screen ids shared with the backend brain. */
 const SCREEN_ROUTES: Record<string, string> = {
   home: "/",
+  profile: "/profile",
+  notifications: "/notifications",
   send_money: "/send",
   send_family: "/family",
   pay_bill: "/bill",

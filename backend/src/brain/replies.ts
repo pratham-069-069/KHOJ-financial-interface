@@ -42,6 +42,8 @@ export const REPLIES: Record<ReplyLang, ReplyText> = {
     back: "Going back.",
     home: "Going to the home screen.",
     explain: {
+      profile: "This is your account: your name, bank and the last four digits of your account number.",
+      notifications: "These are messages from your bank: bills to pay soon, money in and out, and safety tips.",
       home: "This is the home screen. Tap a big button: send money, pay bill, check balance, or send to family.",
       send_money: "Here you send money. Tap a person's picture, type the amount, then check the name and amount.",
       send_family: "Here you send money to family. Tap a picture, type the amount, then check the name and amount.",
@@ -71,6 +73,8 @@ export const REPLIES: Record<ReplyLang, ReplyText> = {
     back: "पीछे जा रहे हैं।",
     home: "मुख्य पेज पर जा रहे हैं।",
     explain: {
+      profile: "यह आपका खाता है: आपका नाम, बैंक और खाता नंबर के आखिरी चार अंक।",
+      notifications: "ये आपके बैंक के संदेश हैं: जल्दी भरने वाले बिल, आए और गए पैसे, और सुरक्षा की सलाह।",
       home: "यह मुख्य पेज है। कोई बड़ा बटन दबाएँ: पैसे भेजें, बिल भरें, खाते में पैसे देखें, या परिवार को भेजें।",
       send_money: "यहाँ पैसे भेजते हैं। व्यक्ति की तस्वीर दबाएँ, रकम लिखें, फिर नाम और रकम जाँचें।",
       send_family: "यहाँ परिवार को पैसे भेजते हैं। तस्वीर दबाएँ, रकम लिखें, फिर नाम और रकम जाँचें।",
@@ -100,6 +104,8 @@ export const REPLIES: Record<ReplyLang, ReplyText> = {
     back: "પાછા જઈએ છીએ.",
     home: "મુખ્ય પેજ પર જઈએ છીએ.",
     explain: {
+      profile: "આ તમારું ખાતું છે: તમારું નામ, બેંક અને ખાતા નંબરના છેલ્લા ચાર આંકડા.",
+      notifications: "આ તમારી બેંકના સંદેશા છે: જલદી ભરવાનાં બિલ, આવેલા અને ગયેલા પૈસા, અને સલામતીની સલાહ.",
       home: "આ મુખ્ય પેજ છે. કોઈ મોટું બટન દબાવો: પૈસા મોકલો, બિલ ભરો, ખાતામાં પૈસા જુઓ, કે પરિવારને મોકલો.",
       send_money: "અહીં પૈસા મોકલાય છે. વ્યક્તિના ફોટા પર દબાવો, રકમ લખો, પછી નામ અને રકમ તપાસો.",
       send_family: "અહીં પરિવારને પૈસા મોકલાય છે. ફોટા પર દબાવો, રકમ લખો, પછી નામ અને રકમ તપાસો.",

@@ -9,6 +9,9 @@ cd backend; npm install; npm run dev     # http://localhost:4000
 cd frontend; npm install; npm run dev    # http://localhost:5173 (proxies /api to backend)
 ```
 
+**Windows PowerShell error "npm.ps1 cannot be loaded because running scripts is disabled":** type `npm.cmd`
+instead of `npm` (e.g. `npm.cmd run dev`). It does the same thing and needs no settings change.
+
 To open it on a phone on the same Wi-Fi, use the "Network" address Vite prints. **The microphone only works on
 `https://` or `localhost`**, so for phone tests run `cd frontend; npm run dev:phone` instead: it serves HTTPS with a
 self-signed certificate (accept the warning once on the phone).
@@ -38,7 +41,10 @@ shows "You said …" + reply, plays it, and navigates.
 - `POST /api/voice/text` – same turn from typed text. In dev, try it in the browser console: `__khojAsk("check my balance")`.
 - `POST /api/voice/speak` – server read-aloud used by the confirm screen.
 - `GET /api/voice/status` – whether speech is configured and which brain is in use.
-- Bhashini fallback is **not implemented yet** (`speech/bhashini.ts` reports "not configured").
+- **Bhashini fallback** (`speech/bhashini.ts`): set `BHASHINI_USER_ID` and `BHASHINI_API_KEY` in `.env` (register at
+  dashboard.bhashini.co.in; approval by the Bhashini team). If Sarvam fails (down, out of credit), the same request
+  is tried once on Bhashini (`speech/index.ts`). Written from the Bhashini docs but **not tested against the live
+  service** (no account yet). The phone now sends 16 kHz WAV (`voice/wav.ts`), which both providers accept.
 - **Guide highlights (15 Dec):** after opening a screen the guide points at the next button with an orange ring
   (e.g. "pay the electricity bill" → Pay bill → Electricity; "send 200 to Kiran" → Kiran's picture). The ring goes
   away on the next tap. It can never point at Yes, Pay or the PIN pad (`BLOCKED_HIGHLIGHT` in `safety.ts`).
@@ -57,6 +63,19 @@ shows "You said …" + reply, plays it, and navigates.
   the confirm screen says they'll be told, and the receipt says they were. On Help there's "Ask {name} to call me".
   Mock only: `POST /api/bank/helper/notify` logs `[mock message]` and sends nothing. Never includes the PIN or amount.
   In practice mode nobody is messaged, and the screens say so.
+
+## Profile, messages, photos (13 Dec)
+
+- **Photos:** contacts and the account holder have photos in `frontend/public/photos/` (Unsplash License, sources in
+  `CREDITS.md` there). No photo → coloured initials, as before.
+- **Home** starts with "Namaste, Kantaben" and her photo; tap it for **My account** (`/profile`): name, bank, last four
+  digits, family helper, and a note that this is a demo account. Names are in en/hi/gu (`accounts.json`).
+- **Messages** (`/notifications`, `GET /api/bank/notifications`): bills due in the next 10 days (with "Pay now"),
+  money in/out of the last 30 days, family-helper messages, and an OTP safety tip. Built from the mock data, so paying a
+  bill removes its message. Home shows "New messages: N" until they are opened; which ones were opened is kept on the
+  phone (ids only). "Reset for next person" on `/tester` clears it.
+- **Confirm screen:** with warnings the card is more compact, and the family-helper line moved under the buttons, so
+  Yes stays on screen at 360×760 even with two warnings in Gujarati.
 
 ## Where things are
 

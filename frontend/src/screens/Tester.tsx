@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { bankApi } from "../api/bank";
 import { ActionButton } from "../components/ActionButton";
+import { clearSeenNotices } from "../lib/notices";
 import { useAsync } from "../lib/useAsync";
 import { DEFAULT_PREFS, usePrefs } from "../modes/PrefsContext";
 import { useCaption } from "../voice/CaptionContext";
@@ -39,6 +40,7 @@ export function Tester() {
     try {
       await bankApi.resetDemo();
       clearCaption();
+      clearSeenNotices();
       // Keep the language the team is testing in; onboarding asks again anyway.
       update({ ...DEFAULT_PREFS, language });
       navigate("/");

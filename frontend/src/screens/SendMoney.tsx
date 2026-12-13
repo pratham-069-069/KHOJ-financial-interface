@@ -64,14 +64,15 @@ export function SendMoney({ familyOnly = false }: { familyOnly?: boolean }) {
           const warnings = [
             ...(contact.firstTime ? [t("warn.firstTime", { name })] : []),
             ...(large ? [t("warn.large")] : []),
-            ...(helper ? [t(practice ? "warn.helperPractice" : "warn.helper", { name: helper.name })] : []),
           ];
+          const helperNote = helper ? t(practice ? "warn.helperPractice" : "warn.helper", { name: helper.name }) : undefined;
           return (
             <Checkout
               request={{ kind: "send", contactId: contact.id, amount }}
               visual={<Avatar name={name} color={contact.color} photo={contact.photo} size="4.5rem" />}
               confirmLine={t("send.confirmLine", { name, amount: fmt(amount) })}
               warnings={warnings}
+              note={helperNote}
               helper={helper}
               yesLabel={t("send.yes")}
               noLabel={t("send.no")}

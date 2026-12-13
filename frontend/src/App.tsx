@@ -3,10 +3,12 @@ import { AppShell } from "./components/AppShell";
 import { Balance } from "./screens/Balance";
 import { Help } from "./screens/Help";
 import { History } from "./screens/History";
+import { Notifications } from "./screens/Notifications";
 import { Home } from "./screens/Home";
 import { Onboarding } from "./screens/Onboarding";
 import { Practice } from "./screens/Practice";
 import { PayBill } from "./screens/PayBill";
+import { Profile } from "./screens/Profile";
 import { ScamCheck } from "./screens/ScamCheck";
 import { SendMoney } from "./screens/SendMoney";
 import { Settings } from "./screens/Settings";
@@ -26,6 +28,8 @@ export function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/settings" element={<Settings />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/notifications" element={<Notifications />} />
         <Route path="/send" element={<SendMoney key="send" />} />
         <Route path="/family" element={<SendMoney key="family" familyOnly />} />
         <Route path="/bill" element={<PayBill />} />

@@ -9,9 +9,12 @@ export type AccountMode = "real" | "practice";
 
 export interface Account {
   id: string;
-  holderName: string;
-  bankName: string;
+  /** Demo person, in each language. */
+  holderName: Record<string, string>;
+  bankName: Record<string, string>;
   maskedNumber: string;
+  /** Demo photo (stock model, see public/photos/CREDITS.md). */
+  photo?: string;
   balance: number;
 }
 
@@ -70,6 +73,15 @@ const transactions: Record<AccountMode, Transaction[]> = {
 };
 const paidBills: Record<AccountMode, Set<string>> = { real: new Set(), practice: new Set() };
 
+/** Pretend messages sent to the trusted family helper (main account only; practice never messages anyone). */
+export interface HelperMessage {
+  id: string;
+  date: string;
+  helperId: string;
+  reason: "large_payment" | "help_request";
+}
+const helperMessages: HelperMessage[] = [];
+
 /**
  * A payee is "first time" until money has successfully gone to them.
  * Payments from the main account count in practice too, so practice shows the
@@ -94,6 +106,11 @@ function resetAll() {
   accounts.real.balance = REAL_START_BALANCE;
   transactions.real = load<Transaction[]>("transactions.json");
   paidBills.real.clear();
+  helperMessages.length = 0;
+}
+
+function recordHelperMessage(helperId: string, reason: HelperMessage["reason"]) {
+  helperMessages.unshift({ id: newId(), date: new Date().toISOString(), helperId, reason });
 }
 
 let seq = 0;
@@ -141,4 +158,6 @@ export const store = {
   bills: (mode: AccountMode) => bills.map((b) => ({ ...b, paid: paidBills[mode].has(b.id) })),
   transactions: (mode: AccountMode) => transactions[mode],
   pay,
+  recordHelperMessage,
+  helperMessages: () => helperMessages,
 };

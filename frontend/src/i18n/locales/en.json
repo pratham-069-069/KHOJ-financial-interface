@@ -4,7 +4,6 @@
     "practiceBanner": "PRACTICE — play money"
   },
   "home": {
-    "greeting": "Namaste! What would you like to do?",
     "sendMoney": "Send money",
     "payBill": "Pay bill",
     "checkBalance": "Check balance",
@@ -12,7 +11,10 @@
     "more": "More",
     "history": "Passbook",
     "practice": "Practice",
-    "scamCheck": "Is this a scam?"
+    "scamCheck": "Is this a scam?",
+    "hello": "Namaste, {{name}}",
+    "helloNoName": "Namaste!",
+    "question": "What would you like to do?"
   },
   "common": {
     "help": "Help",
@@ -256,5 +258,28 @@
     "notReady": "Not ready",
     "reset": "Reset for next person",
     "resetNote": "Clears this phone's settings and puts both accounts (main and practice) back to the start. The setup questions will show again."
+  },
+  "profile": {
+    "bank": "Bank",
+    "number": "Account number",
+    "practiceAccount": "Practice account – play money",
+    "demoNote": "This is a demo account for research. The person, bank and money are not real."
+  },
+  "notices": {
+    "title": "Messages",
+    "newCount": "New messages: {{count}}",
+    "new": "New",
+    "empty": "No messages.",
+    "payNow": "Pay now",
+    "billDue": "Your {{bill}} bill of {{amount}} must be paid by {{date}}.",
+    "pension": "Pension of {{amount}} came into your account.",
+    "received": "{{amount}} came into your account from {{name}}.",
+    "sent": "{{amount}} was sent to {{name}}.",
+    "sentFailed": "Sending {{amount}} to {{name}} did not work. No money was taken.",
+    "billPaid": "Your {{bill}} bill of {{amount}} is paid.",
+    "billFailed": "Paying the {{bill}} bill did not work. No money was taken.",
+    "helperLarge": "We told {{name}} about a large payment.",
+    "helperHelp": "We asked {{name}} to call you.",
+    "tipOtp": "Safety tip: your bank will never ask for your OTP or PIN. Never tell anyone, even on the phone."
   }
 }

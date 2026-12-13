@@ -7,6 +7,7 @@ import { useCaption } from "./CaptionContext";
 import { performGuideAction, screenFromPath } from "./guideActions";
 import { MicBlockedError, startRecording, type Recording } from "./recorder";
 import { speaker } from "./speaker";
+import { toWav } from "./wav";
 import { sendSpeech, sendText, speechAvailable, type VoiceReply, type VoiceResult } from "./voiceApi";
 
 export type VoiceStatus = "idle" | "listening" | "thinking";
@@ -73,7 +74,7 @@ export function useVoice() {
       showCaption(t("voice.notHeard"));
       return;
     }
-    const result = await sendSpeech(audio, ctx);
+    const result = await sendSpeech(await toWav(audio), ctx);
     setStatus("idle");
     handle(result);
     // ctx is rebuilt every render from prefs + route; that is what we want here.

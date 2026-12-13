@@ -3,9 +3,12 @@ import type { LanguageCode } from "../i18n/languages";
 
 export interface Account {
   id: string;
-  holderName: string;
-  bankName: string;
+  /** Demo person, in each language. */
+  holderName: Record<LanguageCode, string>;
+  bankName: Record<LanguageCode, string>;
   maskedNumber: string;
+  /** Demo photo (stock model, see public/photos/CREDITS.md). */
+  photo?: string;
   balance: number;
 }
 
@@ -46,6 +49,15 @@ export interface Transaction {
   failReason?: "insufficient_funds";
 }
 
+/** In-app message. The phone writes the sentence; the server sends only ids and values. */
+export type Notice =
+  | { id: string; date: string; kind: "bill_due"; billType: BillType; amount: number; dueDate: string }
+  | { id: string; date: string; kind: "received"; counterpartyId?: string; amount: number }
+  | { id: string; date: string; kind: "sent"; counterpartyId?: string; amount: number; ok: boolean }
+  | { id: string; date: string; kind: "bill_paid"; billType?: BillType; amount: number; ok: boolean }
+  | { id: string; date: string; kind: "helper_told"; helperId: string; reason: "large_payment" | "help_request" }
+  | { id: string; date: string; kind: "safety_tip"; tip: "otp" };
+
 /** Never carries a PIN or OTP: the backend refuses requests that do. */
 export type PayRequest =
   | { kind: "send"; contactId: string; amount: number }
@@ -71,6 +83,7 @@ export const bankApi = {
   contacts: (practice: boolean) => call<Contact[]>(`/contacts${q(practice)}`),
   bills: (practice: boolean) => call<Bill[]>(`/bills${q(practice)}`),
   resetPractice: () => call<{ ok: true; balance: number }>("/practice/reset", { method: "POST" }),
+  notifications: (practice: boolean) => call<Notice[]>(`/notifications${q(practice)}`),
   transactions: (practice: boolean) => call<Transaction[]>(`/transactions${q(practice)}`),
   pay: (practice: boolean, req: PayRequest) =>
     call<PayResult>(`/pay${q(practice)}`, {

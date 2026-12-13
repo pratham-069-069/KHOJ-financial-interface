@@ -18,6 +18,8 @@ export type Intent = (typeof INTENTS)[number];
 /** Screen ids the frontend reports and the guide may navigate to. */
 export const SCREENS = [
   "home",
+  "profile",
+  "notifications",
   "send_money",
   "send_family",
   "pay_bill",

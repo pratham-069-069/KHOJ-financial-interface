@@ -1,17 +1,46 @@
-import { BookOpen, GraduationCap, HeartHandshake, ReceiptText, Send, ShieldAlert, Wallet } from "lucide-react";
+import { Bell, BookOpen, ChevronRight, GraduationCap, HeartHandshake, ReceiptText, Send, ShieldAlert, Wallet } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+import { bankApi } from "../api/bank";
+import { Avatar } from "../components/Avatar";
 import { BigButton } from "../components/BigButton";
+import { useNotices } from "../lib/notices";
+import { useAsync } from "../lib/useAsync";
 import { usePrefs } from "../modes/PrefsContext";
 
-// Home: only four big actions. Standard mode adds a short "More" row.
+// Home: only four big actions. Above them, who is using the app (tap for "My account")
+// and, when there are any, a line about new messages. Standard mode adds a short "More" row.
 export function Home() {
   const { t } = useTranslation();
-  const { settings, practice } = usePrefs();
+  const { settings, practice, language } = usePrefs();
+  const account = useAsync(() => bankApi.account(practice), [practice]);
+  const { unread } = useNotices();
   const shape = settings.homeLayout === "list" ? "row" : "tile";
+  const fullName = account.data ? (account.data.holderName[language] ?? account.data.holderName["en-IN"]) : "";
+  const firstName = fullName.split(" ")[0];
 
   return (
     <div>
-      <h1 className="mb-4 text-[1.25rem] font-bold">{t("home.greeting")}</h1>
+      <Link to="/profile" data-guide-id="home.profile" className="mb-3 flex min-h-[56px] items-center gap-3">
+        <Avatar name={fullName || "?"} color="#0f3d2e" photo={account.data?.photo} size="3.2rem" />
+        <span className="flex flex-1 flex-col">
+          <span className="text-[1.2rem] font-bold leading-tight">{firstName ? t("home.hello", { name: firstName }) : t("home.helloNoName")}</span>
+          <span className="text-[0.95rem] text-ink-soft">{t("home.question")}</span>
+        </span>
+        <ChevronRight aria-hidden className="text-ink-soft" />
+      </Link>
+
+      {unread > 0 && (
+        <Link
+          to="/notifications"
+          data-guide-id="home.notifications"
+          className="mb-3 flex min-h-[56px] items-center gap-3 rounded-2xl border-[3px] border-amber-500 bg-amber-50 px-4 py-2 font-bold"
+        >
+          <Bell aria-hidden size="1.4em" className="shrink-0 text-amber-700" />
+          <span className="flex-1">{t("notices.newCount", { count: unread })}</span>
+          <ChevronRight aria-hidden />
+        </Link>
+      )}
 
       <div className={settings.homeLayout === "list" ? "flex flex-col gap-3" : "grid grid-cols-2 gap-3"}>
         <BigButton to="/send" label={t("home.sendMoney")} icon={Send} tone="send" shape={shape} guideId="home.send_money" />

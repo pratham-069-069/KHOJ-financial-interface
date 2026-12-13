@@ -74,9 +74,10 @@ voiceRouter.post(
 
     let heard: string;
     try {
-      // Contact names help recognition; the audio buffer is dropped after this call.
-      const keyterms = ctx.contacts.flatMap((c) => Object.values(c.name));
-      heard = (await provider.transcribe(req.body, mime, ctx.lang, keyterms)).text;
+      // No contact-name hints: tested 10 Dec, they made Sarvam hear "Pay the electricity bill" as
+      // "Priya electricity bill". A hint that invents a payee is worse than a missed name.
+      // The audio buffer is dropped after this call.
+      heard = (await provider.transcribe(req.body, mime, ctx.lang)).text;
     } catch {
       res.status(502).json({ error: "speech_to_text_failed" });
       return;

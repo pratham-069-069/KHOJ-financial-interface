@@ -72,6 +72,7 @@ The microphone only works on `https://` (or `localhost`), so the phone must open
 
 | Problem | Fix |
 |---|---|
+| "npm.ps1 cannot be loaded … running scripts is disabled" | Type `npm.cmd` instead of `npm`, e.g. `npm.cmd run dev:phone`. |
 | Phone can't open the page | Same Wi-Fi? Firewall allowed? Try the laptop connected to the phone's hotspot. |
 | Mic says "not allowed" | Chrome: tap the lock icon by the address → Permissions → Microphone → Allow. |
 | Mic says "voice help is not available" | No Sarvam key in `backend/.env`, or the backend was not restarted after adding it. |

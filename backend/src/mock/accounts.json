@@ -1,16 +1,34 @@
 {
   "real": {
     "id": "acc-demo-1",
-    "holderName": "Demo User",
-    "bankName": "KHOJ Demo Bank",
+    "holderName": {
+      "en-IN": "Kantaben Patel",
+      "hi-IN": "कांताबेन पटेल",
+      "gu-IN": "કાંતાબેન પટેલ"
+    },
+    "bankName": {
+      "en-IN": "KHOJ Demo Bank",
+      "hi-IN": "खोज डेमो बैंक",
+      "gu-IN": "ખોજ ડેમો બેંક"
+    },
     "maskedNumber": "XXXX 4321",
-    "balance": 24500
+    "balance": 24500,
+    "photo": "/photos/profile.jpg"
   },
   "practice": {
     "id": "acc-practice-1",
-    "holderName": "Demo User",
-    "bankName": "KHOJ Practice Bank",
+    "holderName": {
+      "en-IN": "Kantaben Patel",
+      "hi-IN": "कांताबेन पटेल",
+      "gu-IN": "કાંતાબેન પટેલ"
+    },
+    "bankName": {
+      "en-IN": "KHOJ Practice Bank",
+      "hi-IN": "खोज अभ्यास बैंक",
+      "gu-IN": "ખોજ પ્રેક્ટિસ બેંક"
+    },
     "maskedNumber": "XXXX 0000",
-    "balance": 5000
+    "balance": 5000,
+    "photo": "/photos/profile.jpg"
   }
 }

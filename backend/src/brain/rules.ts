@@ -14,7 +14,7 @@ const INTENT_WORDS: [Intent, RegExp][] = [
   ["view_history", /history|passbook|statement|transaction|पासबुक|हिसाब|लेन-?देन|પાસબુક|હિસાબ|લેવડ/i],
   ["pay_bill", /bill|electricity|\blight\b|gas|water|recharge|बिल|बिजली|लाइट|गैस|पानी|रिचार्ज|બિલ|વીજળી|લાઇટ|ગેસ|પાણી|રિચાર્જ/i],
   ["send_money", /send|transfer|give money|भेज|ट्रांसफर|दे दो|मोकल|મોકલ|ટ્રાન્સફર|આપવા/i],
-  ["explain_screen", /what is this|explain|what do i do|what should i do|यह क्या|ये क्या|समझा|क्या करूँ|આ શું|સમજાવ|શું કરું/i],
+  ["explain_screen", /what is this|this screen|explain|what do i do|what should i do|यह क्या|ये क्या|(यह|ये).{0,15}क्या है|स्क्रीन|समझा|क्या करूँ|આ શું|આ.{0,15}શું છે|સ્ક્રીન|સમજાવ|શું કરું/i],
 ];
 
 const BILL_WORDS: [BillType, RegExp][] = [

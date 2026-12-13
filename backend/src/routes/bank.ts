@@ -1,4 +1,5 @@
 import { Router, type Request } from "express";
+import { notifications } from "../mock/notifications.js";
 import { store, type AccountMode, type PayRequest } from "../mock/store.js";
 
 const modeOf = (req: Request): AccountMode =>
@@ -47,6 +48,10 @@ bankRouter.get("/bills", (req, res) => {
   res.json(store.bills(modeOf(req)));
 });
 
+bankRouter.get("/notifications", (req, res) => {
+  res.json(notifications(modeOf(req)));
+});
+
 bankRouter.get("/transactions", (req, res) => {
   res.json(store.transactions(modeOf(req)));
 });
@@ -80,6 +85,7 @@ bankRouter.post("/helper/notify", (req, res) => {
     res.status(400).json({ ok: false, error: "bad_request" });
     return;
   }
+  store.recordHelperMessage(helper.id, reason);
   console.log(`[mock message] to helper=${helper.id} reason=${reason}`);
   res.json({ ok: true, mock: true });
 });

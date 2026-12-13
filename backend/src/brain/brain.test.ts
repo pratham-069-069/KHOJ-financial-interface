@@ -64,6 +64,9 @@ describe("keyword rules in three languages", () => {
     ["मुख्य पेज पर चलो", "go_home"],
     ["फिर से बोलो", "repeat"],
     ["આ શું છે", "explain_screen"],
+    ["આ સ્ક્રીન શું છે", "explain_screen"],
+    ["यह स्क्रीन क्या है", "explain_screen"],
+    ["what is this screen", "explain_screen"],
     ["what is the weather today", "unknown"],
   ];
   for (const [text, intent, slots] of cases) {
